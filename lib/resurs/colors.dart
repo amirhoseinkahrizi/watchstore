@@ -8,12 +8,7 @@ abstract class Appolors {
   static const Color hint = Colors.grey;
   static const Color appbar = Colors.white;
   static Color get searchBar => Colors.white;
-  static const Color scaffoldBackgroundColor = Color.fromARGB(
-    255,
-    251,
-    251,
-    251,
-  );
+  static const Color scaffoldBackgroundColor = Color.fromARGB(255, 251,251,251,);
   static const Color borderColor = Colors.grey;
   static const Color focusedBorderColor = Colors.blue;
   static const Color primaryColor = Colors.blue;
