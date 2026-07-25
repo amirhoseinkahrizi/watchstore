@@ -22,4 +22,5 @@ abstract class Appolors {
   static const Color amazingColor = Color.fromARGB(255, 57, 24, 80);
   static const Color success = Colors.green;
   static const Color onSuccess = Colors.white;
+ 
 }

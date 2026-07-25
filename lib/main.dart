@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/gen/assets.gen.dart';
-
+import 'package:flutter_application_1/component/theme.dart';
+import 'package:flutter_application_1/routes/routes.dart';
+import 'package:flutter_application_1/routes/screen_names.dart';
+ 
+  
 
 
 
@@ -17,13 +20,11 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return   MaterialApp(
       debugShowCheckedModeBanner: false,
-      home:
-       Scaffold(
-        body: Center(
-          child: Image.asset(Assets.png.mainLogo.path),
-
-        ),
-      ),
+      initialRoute:ScreenNames.root ,
+      routes:routes ,
+        theme: lightthemedata(),
     );
   }
 }
+ 
+ 
