@@ -5,25 +5,25 @@ import 'package:flutter_application_1/resurs/dimmense.dart';
 ThemeData lightthemedata() {
   return ThemeData(
     brightness: Brightness.light,
-    scaffoldBackgroundColor: Appolors.scaffoldBackgroundColor,
-    primaryColor: Appolors.primaryColor,
-    iconTheme: IconThemeData(color: Appolors.btmNavActiveItem),
+    scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
+    primaryColor: AppColors.primaryColor,
+    iconTheme: IconThemeData(color: AppColors.btmNavActiveItem),
      inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: WidgetStateColor.resolveWith((states) {
         if (states.contains(WidgetState.focused)) {
-          return Appolors.focusedTextField;
+          return AppColors.focusedTextField;
         } else {
-          return Appolors.unFocusedTextField;
+          return AppColors.unFocusedTextField;
         }
       }),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Appolors.borderColor),
+        borderSide: BorderSide(color: AppColors.borderColor),
         borderRadius: BorderRadius.all(Radius.circular(AppDimmense.medium)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(AppDimmense.medium)),
-        borderSide: BorderSide(color: Appolors.focusedBorderColor, width: 2.5),
+        borderSide: BorderSide(color: AppColors.focusedBorderColor, width: 2.5),
 
       ),
       

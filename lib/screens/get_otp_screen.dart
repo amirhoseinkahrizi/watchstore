@@ -23,7 +23,7 @@ class GetOtpScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Image.asset(Assets.png.mainLogo.path),
-              AppDimmense.lage.height,
+              AppDimmense.large.height,
 
               Text(
                 style: LightApptextStyle.titletextstyle,
@@ -37,7 +37,7 @@ class GetOtpScreen extends StatelessWidget {
                 AppStrings.wrongNumberEditNumber,
                 style: LightApptextStyle.primarycolortextstyle,
               ),
-              AppDimmense.lage.height,
+              AppDimmense.large.height,
 
               Apptextfield(
                 label: AppStrings.enterVerificationCode,
@@ -45,7 +45,7 @@ class GetOtpScreen extends StatelessWidget {
                 prefixtext: "02:59",
                 hint: AppStrings.hintVerificationCode,
               ),
-              AppDimmense.lage.height,
+              AppDimmense.large.height,
 
               Mainbutton(
                 onPressed: () {

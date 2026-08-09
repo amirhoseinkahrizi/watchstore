@@ -27,7 +27,7 @@ class SendOtpScreen extends StatelessWidget {
               hint: AppStrings.hintPhoneNumber,
               textInputType: TextInputType.number,
             ),
-            AppDimmense.lage.height,
+            AppDimmense.large.height,
             Mainbutton(
               onPressed: () { Navigator.pushNamed(context, ScreenNames.getOtpScreen , arguments: sendotpcodeController.text);
                 

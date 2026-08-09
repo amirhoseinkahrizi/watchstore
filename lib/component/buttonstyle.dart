@@ -10,7 +10,7 @@ static  ButtonStyle appbuttonStyle = ButtonStyle(
       ),
       
     ),
-    backgroundColor: WidgetStatePropertyAll(Appolors.primaryColor),
-    foregroundColor: WidgetStatePropertyAll(Appolors.mainButtonText)
+    backgroundColor: WidgetStatePropertyAll(AppColors.primaryColor),
+    foregroundColor: WidgetStatePropertyAll(AppColors.mainButtonText)
    );
 }

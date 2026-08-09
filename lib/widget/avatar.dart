@@ -12,7 +12,7 @@ class Appavatar extends StatelessWidget {
     return Column(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(AppDimmense.lage*2),
+          borderRadius: BorderRadius.circular(AppDimmense.large*2),
           child: Image.asset(Assets.png.avatar.path),
           
         ),

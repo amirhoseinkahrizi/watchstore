@@ -26,7 +26,7 @@ class BtmNavItem extends StatelessWidget {
        onTap: ontab,
       
       child: Container(
-        color: Appolors.btmNavColor,
+        color: AppColors.btmNavColor,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -34,8 +34,8 @@ class BtmNavItem extends StatelessWidget {
               iconpath,
               colorFilter: ColorFilter.mode(
                 isactive
-                    ? Appolors.btmNavActiveItem
-                    : Appolors.btmNavInActiveItem,
+                    ? AppColors.btmNavActiveItem
+                    : AppColors.btmNavInActiveItem,
                 BlendMode.srcATop,
               ),
             ),

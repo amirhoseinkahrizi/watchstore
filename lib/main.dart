@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/component/theme.dart';
-import 'package:flutter_application_1/routes/routes.dart';
-import 'package:flutter_application_1/routes/screen_names.dart';
+ import 'package:flutter_application_1/screens/mainscreen/product_single_screen.dart';
  
   
 
@@ -20,8 +19,10 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return   MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute:ScreenNames.root ,
-      routes:routes ,
+    //    initialRoute:ScreenNames.root ,
+    //  routes:routes ,
+    home: ProductSingleScreen(),
+  
         theme: lightthemedata(),
     );
   }
