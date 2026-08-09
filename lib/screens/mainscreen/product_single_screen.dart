@@ -8,7 +8,6 @@ import 'package:flutter_application_1/resurs/dimmense.dart';
 import 'package:flutter_application_1/resurs/string.dart';
 import 'package:flutter_application_1/widget/cat_badge.dart';
 import 'package:flutter_application_1/widget/custom_appbar.dart';
-import 'package:flutter_application_1/widget/main_button.dal.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ProductSingleScreen extends StatelessWidget {
