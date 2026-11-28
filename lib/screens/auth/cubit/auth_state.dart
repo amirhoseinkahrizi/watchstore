@@ -17,10 +17,17 @@ final class SendState extends AuthState {
 }
 
 final class ErrorState extends AuthState {
-  final errormsg;
+  final dynamic errormsg;
   ErrorState({this.errormsg});
 }
 
 final class LogedinState extends AuthState {}
 
 final class LogedOutState extends AuthState {}
+
+final class TimerTickState extends AuthState {
+  final int remainingSeconds;
+  TimerTickState(this.remainingSeconds);
+}
+
+final class TimerCompletedState extends AuthState {}

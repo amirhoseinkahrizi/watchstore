@@ -1,7 +1,3 @@
- 
- 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/component/extentions.dart';
 import 'package:flutter_application_1/component/textstyle.dart';
@@ -14,57 +10,18 @@ import 'package:flutter_application_1/widget/app_text_field.dart';
 import 'package:flutter_application_1/widget/main_button.dal.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class VerifyCodeScreen extends StatefulWidget {
-  const VerifyCodeScreen({super.key});
+class VerifyCodeScreen extends StatelessWidget {
+  VerifyCodeScreen({super.key});
 
-  @override
-  State<VerifyCodeScreen> createState() => _VerifyCodeScreenState();
-}
-
-class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
-  @override
-  void initState() {
-    super.initState();
-        starttimer();
-
-  }
-
-  TextEditingController sendotpcodecontoroller = TextEditingController();
-
-  late Timer _timer;
-   int start = 120;
-
-
-  starttimer (){
-    const onesec=Duration(seconds: 1);
-  _timer=Timer.periodic(Duration(seconds: 1),  (timer) {
-       setState(() {
-        if (start == 0) {
-          _timer.cancel();
-          Navigator.of(context).pop();
-        } else {
-          start--;
-        }
-      });
-    }
-  );
-  }
- 
-  String formattime(int times) {
-    int min = times ~/ 60;
-    int sec = times % 60;
-
-    String minuts = min.toString().padLeft(2, '0');
-    String secounds = sec.toString().padLeft(2, '0');
-
-    return '$minuts:$secounds';
-  }
+  final TextEditingController sendotpcodecontoroller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = context.read<AuthCubit>();
     final mobileNumberArg = ModalRoute.of(
       context,
     )!.settings.arguments.toString();
+
     return Scaffold(
       body: SafeArea(
         child: SizedBox(
@@ -90,11 +47,26 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
               ),
               AppDimmense.large.height,
 
-              Apptextfield(
-                label: AppStrings.enterVerificationCode,
-                controller: sendotpcodecontoroller,
-                prefixtext: formattime(start),
-                hint: AppStrings.hintVerificationCode,
+              // نمایش تایمر
+              BlocBuilder<AuthCubit, AuthState>(
+                buildWhen: (previous, current) =>
+                    current is TimerTickState || current is TimerCompletedState,
+                builder: (context, state) {
+                  String timertext = "02:00";
+                  if (state is TimerTickState) {
+                    // مقداردهی مجدد متغیر اصلی بدون تعریف کلمه کلیدی String
+                    timertext = authCubit.formatTime(state.remainingSeconds);
+                  } else if (state is TimerCompletedState) {
+                    timertext = "00:00";
+                  }
+
+                  return Apptextfield(
+                    label: AppStrings.enterVerificationCode,
+                    controller: sendotpcodecontoroller,
+                    prefixtext: timertext,
+                    hint: AppStrings.hintVerificationCode,
+                  );
+                },
               ),
               AppDimmense.large.height,
 
@@ -107,11 +79,14 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                     );
                   } else if (state is VerifyIsRegistredCodeState) {
                     Navigator.popAndPushNamed(context, ScreenNames.mainscreen);
-                  } else {
+                  } else if (state is TimerCompletedState) {
+                    Navigator.pop(context);
+                  } else if (state is ErrorState) {
+                    // مدیریت خطاهای واقعی (نه تیک خوردن تایمر!)
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
+                      const SnackBar(
                         content: Text(
-                          "بازم خطای کسشعر",
+                          "خطایی رخ داده است",
                           textAlign: TextAlign.right,
                         ),
                         duration: Duration(seconds: 1),
@@ -123,8 +98,8 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                 builder: (context, state) {
                   return Mainbutton(
                     onPressed: () {
-                      BlocProvider.of<AuthCubit>(context).verifyCode(
-                        mobileNumberArg.toString(),
+                      authCubit.verifyCode(
+                        mobileNumberArg,
                         sendotpcodecontoroller.text,
                       );
                     },

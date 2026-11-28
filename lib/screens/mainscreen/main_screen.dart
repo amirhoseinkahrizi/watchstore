@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/data/model/repo/product_repo_test.dart';
 import 'package:flutter_application_1/gen/assets.gen.dart';
 import 'package:flutter_application_1/screens/mainscreen/basket_screen.dart';
 import 'package:flutter_application_1/screens/mainscreen/homescreen.dart';
@@ -12,19 +13,16 @@ class Screenindex {
   static const profile = 2;
 }
 
-
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
 }
-  List<int>routeHistory=[Screenindex.home];
 
-
+List<int> routeHistory = [Screenindex.home];
 
 int selectedindex = Screenindex.home;
-
 
 final GlobalKey<NavigatorState> _homekey = GlobalKey();
 final GlobalKey<NavigatorState> _basketkey = GlobalKey();
@@ -36,25 +34,24 @@ final map = {
   Screenindex.profile: _profilekey,
 };
 
-
-
 class _MainScreenState extends State<MainScreen> {
+  @override
+  void initState() {
+    super.initState();
+    ProductRepoTest().getproductsorted();
+  }
 
-
-  
-Future _onPopInvokedWithResult(bool didPop, dynamic result) async {
-  if (map[selectedindex]!.currentState!.canPop()) {
-    map[selectedindex]!.currentState!.pop();
-  } else if( routeHistory.length>1) {
-    setState(() {
-      routeHistory.removeLast();
-      selectedindex=routeHistory.last;
-    });
-    
-    
-    }return false;
-    
-}
+  Future _onPopInvokedWithResult(bool didPop, dynamic result) async {
+    if (map[selectedindex]!.currentState!.canPop()) {
+      map[selectedindex]!.currentState!.pop();
+    } else if (routeHistory.length > 1) {
+      setState(() {
+        routeHistory.removeLast();
+        selectedindex = routeHistory.last;
+      });
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {

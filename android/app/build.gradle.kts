@@ -1,23 +1,25 @@
-import com.android.build.api.dsl.ApplicationExtension
-
 plugins {
     id("com.android.application")
+    id("kotlin-android")
+    // پلاگین فلاتر باید حتماً بعد از پلاگین‌های اندروید و کاتلین اعمال شود:
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-configure<ApplicationExtension> {
+android {
     namespace = "com.example.flutter_application_1"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_25
-        targetCompatibility = JavaVersion.VERSION_25
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
+
+    
 
     defaultConfig {
         applicationId = "com.example.flutter_application_1"
-        minSdk = flutter.minSdkVersion
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -30,10 +32,11 @@ configure<ApplicationExtension> {
     }
 }
 
-kotlin {
-    jvmToolchain(25)
-}
-
 flutter {
     source = "../.."
+}
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
