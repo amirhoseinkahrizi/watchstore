@@ -7,15 +7,18 @@ import 'package:flutter_application_1/resurs/string.dart';
 import 'package:flutter_application_1/widget/app_carouselslider.dart';
 import 'package:flutter_application_1/widget/btn_app_bar.dart';
 import 'package:flutter_application_1/widget/cat_icons.dart';
+import 'package:flutter_application_1/widget/product_most_sale_items.dart';
 import 'package:flutter_application_1/widget/product_items.dart';
+import 'package:flutter_application_1/widget/product_newest_items.dart';
 
-class Homescreen extends StatelessWidget {
-  const Homescreen({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
         child: SafeArea(
           child: Column(
             children: [
@@ -50,28 +53,91 @@ class Homescreen extends StatelessWidget {
                 ],
               ),
 
-              SingleChildScrollView(
-                reverse: true,
-                scrollDirection: Axis.horizontal,
-                physics: ClampingScrollPhysics(),
-                child: Row(
-                  children: [
-                    SizedBox(
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
                       height: 350,
                       child: ListView.builder(
-                        padding: EdgeInsets.all(AppDimmense.large),
+                        padding: EdgeInsets.all(AppDimmense.medium),
+                        itemCount: 8,
+                        scrollDirection: Axis.horizontal,
+                        physics: ClampingScrollPhysics(),
+                        shrinkWrap: true,
+                        reverse: true,
+                        itemBuilder: (context, index) {
+                          return ProductItems(
+                            productname: "کسشعر",
+                            price: 12560000,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  VerticalText(
+                    leftVerticalText: AppStrings.viewAll,
+                    rightVerticalText: AppStrings.amazing,
+                  ),
+                ],
+              ),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 350,
+                      child: ListView.builder(
+                        reverse: true,
+
+                        padding: EdgeInsets.all(AppDimmense.medium),
                         itemCount: 8,
                         scrollDirection: Axis.horizontal,
                         physics: ClampingScrollPhysics(),
                         shrinkWrap: true,
                         itemBuilder: (context, index) {
-                          return ProductItems(productname: "کسشعر", price: 12560000);
+                          return ProductMostSaleItems(
+                            productname: "کیر خری",
+                            price: 12560000,
+                          );
                         },
                       ),
                     ),
-                    VerticalText(),
-                  ],
-                ),
+                  ),
+                  VerticalText(
+                    leftVerticalText: AppStrings.viewAll,
+                    rightVerticalText: AppStrings.topSells,
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 350,
+                      child: ListView.builder(
+                        reverse: true,
+
+                        padding: EdgeInsets.all(AppDimmense.medium),
+                        itemCount: 8,
+                        scrollDirection: Axis.horizontal,
+                        physics: ClampingScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          return ProductNewestItems(
+                            productname: "کون شعری",
+                            price: 12560000,
+                            oldprice: 3365554,
+                            discount: 5,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  VerticalText(
+                    leftVerticalText: AppStrings.viewAll,
+                    rightVerticalText: AppStrings.newestProduct,
+                  ),
+                ],
               ),
             ],
           ),
@@ -81,10 +147,14 @@ class Homescreen extends StatelessWidget {
   }
 }
 
-
-
 class VerticalText extends StatelessWidget {
-  const VerticalText({super.key});
+  const VerticalText({
+    super.key,
+    required this.leftVerticalText,
+    required this.rightVerticalText,
+  });
+  final String leftVerticalText;
+  final String rightVerticalText;
 
   @override
   Widget build(BuildContext context) {
@@ -98,10 +168,10 @@ class VerticalText extends StatelessWidget {
             children: [
               Icon(Icons.arrow_upward_outlined, size: AppDimmense.large * 1.25),
 
-              Text(" مشاهده همه", style: LightApptextStyle.producttitle),
+              Text(leftVerticalText, style: LightApptextStyle.producttitle),
             ],
           ),
-          Text(" شگفت انگیز", style: LightApptextStyle.amazing),
+          Text(rightVerticalText, style: LightApptextStyle.amazing),
         ],
       ),
     );

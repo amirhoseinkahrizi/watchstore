@@ -11,24 +11,11 @@
 
 import 'package:flutter/widgets.dart';
 
-class $AssetsFontsGen {
-  const $AssetsFontsGen();
-
-  /// File path: assets/fonts/dana-300.ttf
-  String get dana300 => 'assets/fonts/dana-300.ttf';
-
-  /// File path: assets/fonts/dana-400.ttf
-  String get dana400 => 'assets/fonts/dana-400.ttf';
-
-  /// File path: assets/fonts/dana-500.ttf
-  String get dana500 => 'assets/fonts/dana-500.ttf';
-
-  /// List of all assets
-  List<String> get values => [dana300, dana400, dana500];
-}
-
 class $AssetsPngGen {
   const $AssetsPngGen();
+
+  /// File path: assets/png/Group 259.png
+  AssetGenImage get group259 => const AssetGenImage('assets/png/Group 259.png');
 
   /// File path: assets/png/avatar.png
   AssetGenImage get avatar => const AssetGenImage('assets/png/avatar.png');
@@ -40,7 +27,7 @@ class $AssetsPngGen {
   AssetGenImage get unnamed => const AssetGenImage('assets/png/unnamed.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [avatar, mainLogo, unnamed];
+  List<AssetGenImage> get values => [group259, avatar, mainLogo, unnamed];
 }
 
 class $AssetsSvgGen {
@@ -143,10 +130,7 @@ class $AssetsSvgGen {
   ];
 }
 
-class Assets {
-  const Assets._();
-
-  static const $AssetsFontsGen fonts = $AssetsFontsGen();
+abstract final class Assets {
   static const $AssetsPngGen png = $AssetsPngGen();
   static const $AssetsSvgGen svg = $AssetsSvgGen();
 }

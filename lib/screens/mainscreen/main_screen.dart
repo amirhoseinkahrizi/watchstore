@@ -78,7 +78,7 @@ Future _onPopInvokedWithResult(bool didPop, dynamic result) async {
                     Navigator(
                       key: _homekey,
                       onGenerateRoute: (settings) =>
-                          MaterialPageRoute(builder: (context) => Homescreen()),
+                          MaterialPageRoute(builder: (context) => HomeScreen()),
                     ),
                     Navigator(
                       key: _basketkey,

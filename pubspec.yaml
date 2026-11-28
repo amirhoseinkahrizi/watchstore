@@ -7,10 +7,13 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
+  bloc: ^9.2.1
   cached_network_image: ^3.4.1
   carousel_slider: ^5.1.2
+  dio: ^5.11.0
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
   flutter_svg: ^2.3.0
   google_fonts: ^8.1.0
   intl: ^0.20.3
